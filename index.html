@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lin · 个人主页与电子名片</title>
+  <meta name="description" content="独立创作者与 Vibe Coder 的个人主页：自我介绍、正在折腾的项目、常用链接与联系方式。" />
+  <meta property="og:title" content="Lin · 个人主页与电子名片" />
+  <meta property="og:description" content="把想法快速变成可访问网页的 Vibe Coder。欢迎浏览我的链接与项目。" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('site-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- 顶部状态与主题切换栏 -->
+    <header class="topbar">
+      <div class="topbar-meta">
+        <span class="meta-label">LOCAL TIME</span>
+        <time id="local-clock" class="meta-value" aria-live="off">--:--</time>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="share-card-btn" class="ghost-btn" type="button" aria-label="复制主页链接">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>分享名片</span>
+        </button>
+
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换亮暗主题" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">暗色</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 个人名片主区域 -->
+      <section class="hero-card" aria-labelledby="profile-name">
+        <div class="avatar-frame">
+          <img
+            src="./assets/avatar.jpg"
+            alt="Lin 的手绘风个人头像"
+            width="128"
+            height="128"
+            class="avatar-img"
+          />
+        </div>
+
+        <div class="hero-body">
+          <p class="eyebrow">PERSONAL CARD · 2026</p>
+          <h1 id="profile-name" class="hero-name">林安 · Alex Lin</h1>
+          <p class="hero-role">产品思考者 / 正在用 Vibe Coding 打造小而美网页的创作者</p>
+          <p class="hero-bio">
+            相信好工具不需要复杂。平时喜欢研究 AI 工作流、收集好设计，也会把脑海里的点子做成能直接发给朋友打开的小网站。
+          </p>
+
+          <div class="hero-cta">
+            <button id="copy-email-btn" class="primary-btn" type="button" data-copy="hello@example.com" data-label="邮箱">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span>复制邮箱</span>
+            </button>
+
+            <button id="copy-wechat-btn" class="secondary-btn" type="button" data-copy="alexlin_vibe" data-label="微信号">
+              <span>复制微信号</span>
+            </button>
+
+            <a id="mailto-link" class="text-link" href="mailto:hello@example.com">直接发邮件 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 常用链接 -->
+      <section class="content-section" aria-labelledby="links-heading">
+        <div class="section-head">
+          <h2 id="links-heading" class="section-title">在哪里找到我</h2>
+          <span class="section-index">01 / LINKS</span>
+        </div>
+
+        <ul class="link-list">
+          <li>
+            <a id="link-github" class="link-row" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <div class="link-main">
+                <span class="link-name">GitHub</span>
+                <span class="link-desc">存放我用 Vibe Coding 做出来的开源小网页与实验项目</span>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a id="link-social" class="link-row" href="https://www.xiaohongshu.com" target="_blank" rel="noopener noreferrer">
+              <div class="link-main">
+                <span class="link-name">小红书 / 即刻</span>
+                <span class="link-desc">分享零基础做网站踩坑笔记、好用的 AI 效率工具和日常灵感</span>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a id="link-blog" class="link-row" href="#projects" data-scroll-target="projects">
+              <div class="link-main">
+                <span class="link-name">精选作品集</span>
+                <span class="link-desc">从 0 到 1 上线的小产品合集，点击下方卡片可查看详情</span>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a id="link-coffee" class="link-row" href="mailto:hello@example.com?subject=想约一场15分钟线上咖啡聊">
+              <div class="link-main">
+                <span class="link-name">约一场 15 分钟线上咖啡聊</span>
+                <span class="link-desc">欢迎聊合作、交换新点子，或一起交流 Vibe Coding 经验</span>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 精选项目 -->
+      <section id="projects" class="content-section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 id="projects-heading" class="section-title">正在做的项目</h2>
+          <span class="section-index">02 / WORKS</span>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-meta">
+              <span class="work-tag">LIVE · 2026</span>
+              <span class="work-stack">HTML / CSS / JS</span>
+            </div>
+            <h3 class="work-title">极简个人电子名片</h3>
+            <p class="work-summary">
+              我的第一个 Vibe Coding 作品：支持亮暗主题记忆、一键复制联系方式与手机端自适应，通过 GitHub 自动发布上线。
+            </p>
+            <button
+              id="work-detail-1"
+              class="work-action"
+              type="button"
+              data-project-id="card-site"
+            >
+              查看项目说明 →
+            </button>
+          </article>
+
+          <article class="work-card">
+            <div class="work-meta">
+              <span class="work-tag">NEXT · 规划中</span>
+              <span class="work-stack">FULL-STACK</span>
+            </div>
+            <h3 class="work-title">每日灵感与习惯记录本</h3>
+            <p class="work-summary">
+              第二阶段进阶项目：加入用户账号登录与云端数据库保存，让随手记录的灵感在手机和电脑之间实时同步。
+            </p>
+            <button
+              id="work-detail-2"
+              class="work-action"
+              type="button"
+              data-project-id="habit-app"
+            >
+              查看项目说明 →
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 林安 · Alex Lin</p>
+      <p class="footer-note">Crafted with Vibe Coding · Hosted for free</p>
+    </footer>
+  </div>
+
+  <!-- 项目详情弹窗 -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <span id="modal-tag" class="work-tag">PROJECT</span>
+        <button id="modal-close" class="icon-close" type="button" aria-label="关闭窗口">✕</button>
+      </div>
+      <h3 id="modal-title" class="modal-title">项目名称</h3>
+      <p id="modal-body" class="modal-body"></p>
+      <ul id="modal-highlights" class="modal-list"></ul>
+      <div class="modal-foot">
+        <button id="modal-ok" class="primary-btn" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
